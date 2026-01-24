@@ -6,6 +6,8 @@
 @tool
 extends Node
 
+@onready var wind_audio = $WindAudio
+
 @export var cloud_contrast : float:
 	set(value):
 		cloud_contrast = value
@@ -31,6 +33,11 @@ extends Node
 		cloud_speed = value
 		RenderingServer.global_shader_parameter_set("cloud_speed", value)
 
+		if is_inside_tree():
+			# assume cloud speed between -0.1 and 0.1
+			var normalized_speed = clampf(abs(cloud_speed) * 10, 0, 1) # between 0 and 1
+			wind_audio.pitch_scale = lerp(0.4, 1.5, normalized_speed)
+		
 @export var cloud_threshold : float:
 	set(value):
 		cloud_threshold = value

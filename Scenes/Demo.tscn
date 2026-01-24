@@ -1,7 +1,8 @@
-[gd_scene load_steps=28 format=3 uid="uid://krvyyr20xseg"]
+[gd_scene load_steps=29 format=3 uid="uid://krvyyr20xseg"]
 
 [ext_resource type="Script" uid="uid://c7c170qbmedge" path="res://Scripts/ShaderGlobals.gd" id="1_qefpf"]
 [ext_resource type="Script" uid="uid://ddr7bfifk5nx2" path="res://Scripts/LightDirection.gd" id="2_7hcei"]
+[ext_resource type="AudioStream" uid="uid://bx18ukkp1nnjs" path="res://Sounds/wind-synthesized.ogg" id="2_k27g2"]
 [ext_resource type="Shader" uid="uid://bimv0japa4qaw" path="res://Shaders/Floor.gdshader" id="4_x8ips"]
 [ext_resource type="Texture2D" uid="uid://vqml4pj02ucs" path="res://Textures and Materials/Albedo2Noise.tres" id="5_wq276"]
 [ext_resource type="Shader" uid="uid://bvjdruuput33e" path="res://Shaders/Grass.gdshader" id="6_blpfm"]
@@ -425,6 +426,11 @@ cloud_threshold = 0.27
 cloud_shadow_min = 0.2
 cloud_world_y = 50.0
 
+[node name="WindAudio" type="AudioStreamPlayer" parent="ShaderGlobals"]
+stream = ExtResource("2_k27g2")
+pitch_scale = 0.51
+autoplay = true
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_tysh6")
 
@@ -478,8 +484,8 @@ grass = NodePath("../Floor/Grass")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.56686, 0, 0.295852)
 
 [node name="Large" type="CharacterBody3D" parent="SubViewport/Characters" node_paths=PackedStringArray("camera") groups=["characters"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.48678, 0, -2.11632)
-velocity = Vector3(0.0765982, 0, -0.228911)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.62141, 0, 8.4738)
+velocity = Vector3(0.41982, 0, -0.517876)
 script = ExtResource("15_y7u4v")
 camera = NodePath("../../Camera3D")
 speed = 2.0
@@ -494,7 +500,8 @@ mesh = SubResource("CapsuleMesh_xcudr")
 skeleton = NodePath("../../..")
 
 [node name="Medium" type="CharacterBody3D" parent="SubViewport/Characters" node_paths=PackedStringArray("camera") groups=["characters"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0723, 0, 0.166484)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.965179, 0, -0.0952263)
+velocity = Vector3(0.61766, 0, 1.63737)
 script = ExtResource("15_y7u4v")
 camera = NodePath("../../Camera3D")
 speed = 2.5
@@ -509,8 +516,8 @@ mesh = SubResource("CapsuleMesh_xcudr")
 skeleton = NodePath("../../..")
 
 [node name="Small" type="CharacterBody3D" parent="SubViewport/Characters" node_paths=PackedStringArray("camera") groups=["characters"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.18786, 0, 2.07604)
-velocity = Vector3(-0.97205, 0, -1.50191)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.33008, 0, 3.61604)
+velocity = Vector3(-0.190287, 0, -0.00249124)
 script = ExtResource("15_y7u4v")
 camera = NodePath("../../Camera3D")
 speed = 3.0
